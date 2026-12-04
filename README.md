@@ -204,6 +204,4 @@ python3 baselines/measure-baselines.py /path/to/scratch /path/to/clickhouse
 
 ---
 
-Suggested repository: `leroue-benchmarks` · Topics: leroue, market-data, financial-data, lossless, compression, timeseries, archive, parquet, clickhouse, c, python, nodejs
-
 © 2026 Leroue · All Rights Reserved. This repository contains results and baseline scripts only — no Leroue codec, SDK, profiles or keys.

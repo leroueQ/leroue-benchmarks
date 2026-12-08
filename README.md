@@ -190,7 +190,7 @@ python3 baselines/prepare-data.py /path/to/scratch
 python3 baselines/measure-baselines.py /path/to/scratch /path/to/clickhouse
 ```
 
-**Before those commands:** create a scratch folder outside this repository, download the three source ZIPs listed in `flow/sources.json`, save them as `BTCUSDT.zip`, `LTCUSDT.zip` and `LINKUSDT.zip` in that folder, and check their SHA-256 first. The preparation script does not download them. Supply the absolute path to your ClickHouse executable as the final argument. Raw exchange data is not redistributed here. Schemas, versions and settings are in `archive/real-day-baselines.json` (pyarrow 25.0.0, ClickHouse 25.8). Baseline output is written to scratch, not over the frozen evidence. Running Leroue itself needs a licensed SDK — request a pilot at licensing@leroue.com.
+**Before those commands:** create a scratch folder outside this repository, download the three source ZIPs listed in `flow/sources.json`, save them as `BTCUSDT.zip`, `LTCUSDT.zip` and `LINKUSDT.zip` in that folder, and check their SHA-256 first. The preparation script does not download them. Supply the absolute path to your ClickHouse executable as the final argument. Raw exchange data is not redistributed here. Schemas, versions and settings are in `archive/real-day-baselines.json` (pyarrow 25.0.0, ClickHouse 25.8). Baseline output is written to scratch, not over the frozen evidence. Running Leroue itself needs a licensed SDK - request a pilot at licensing@leroue.com.
 
 ## How it was measured
 

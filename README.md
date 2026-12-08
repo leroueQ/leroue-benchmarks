@@ -1,4 +1,4 @@
-# Leroue Benchmarks — Live Speed, Archive Storage and the Complete Flow
+# Leroue Benchmarks - Live Speed, Archive Storage and the Complete Flow
 
 Measured, reproducible benchmarks for **Leroue**, the lossless codec for financial market data.
 Website: [leroue.com](https://leroue.com) · [Benchmarks](https://leroue.com/benchmarks) · [Live speed test](https://leroue.com/speed-test)
@@ -13,21 +13,21 @@ This is a results/inspection repository. Anyone can inspect the measurements and
 
 ## What is Leroue?
 
-Leroue replaces verbose JSON market feeds (trades, quotes, order-book updates, tickers) with compact, feed-specific binary frames, and stores history in a column-split archive. Every price, quantity, timestamp and flag is restored exactly — no rounding, no lost decimals.
+Leroue replaces verbose JSON market feeds (trades, quotes, order-book updates, tickers) with compact, feed-specific binary frames, and stores history in a column-split archive. Every price, quantity, timestamp and flag is restored exactly - no rounding, no lost decimals.
 
 One feed profile and one licence give you two modes. Use either on its own, or both as one complete flow:
 
 | Mode | Built for | Headline (real exchange trades) |
 |---|---|---|
-| **Leroue Live** — speed first | Wire, shared memory, trading and risk systems | **42 ns** native C field reads — **over 4× faster than yyjson**; **74–78% less bandwidth** (3.9–4.5× smaller) with **no block-buffering delay** |
-| **Leroue Archive (LSplit)** — storage first | Tick history, end-of-day files, compliance copies, research | **9.7% smaller than ClickHouse**, **18.3% smaller than Parquet**, **16.2% smaller than JSON + zstd-19** |
-| **Complete flow** — Live → Archive → Replay | Firms that trade on the feed and keep its history | Receive and read at 42 ns, roll straight into archive, restore at **1.24–1.31 GB/s** back into Live frames |
+| **Leroue Live** - speed first | Wire, shared memory, trading and risk systems | **42 ns** native C field reads - **over 4× faster than yyjson**; **74–78% less bandwidth** (3.9–4.5× smaller) with **no block-buffering delay** |
+| **Leroue Archive (LSplit)** - storage first | Tick history, end-of-day files, compliance copies, research | **9.7% smaller than ClickHouse**, **18.3% smaller than Parquet**, **16.2% smaller than JSON + zstd-19** |
+| **Complete flow** - Live → Archive → Replay | Firms that trade on the feed and keep its history | Receive and read at 42 ns, roll straight into archive, restore at **1.24–1.31 GB/s** back into Live frames |
 
 ### Choose the archive preset that suits you
 
 | Preset | Best for | Measured highlight (native C, 10,000 real BTCUSDT trades) |
 |---|---|---|
-| **Fast** (level 3) | Rolling files during the trading day | Writes at **50.5 MB/s** in about **5.6 MiB** of memory — and still smaller than ClickHouse, Parquet and JSON + zstd-19 on the full day |
+| **Fast** (level 3) | Rolling files during the trading day | Writes at **50.5 MB/s** in about **5.6 MiB** of memory - and still smaller than ClickHouse, Parquet and JSON + zstd-19 on the full day |
 | **Balanced** (level 7) | Daily tick archives | Writes at **41.9 MB/s**, smaller again than Fast |
 | **Dense** (level 19) | Cold storage, audit and compliance | **2.8× faster writes** than JSON + zstd-19 (10.5 vs 3.7 MB/s) with **64% less memory** (13.1 vs 36.1 MiB), and the smallest files |
 | **Indexed** (opt-in) | Reading selected rows or time windows | Independent 1,000-message chunks behind a small directory, so a range opens only the chunks it needs |
@@ -56,7 +56,7 @@ One feed profile and one licence give you two modes. Use either on its own, or b
 
 ## The dataset: a complete real trading day
 
-- Official **Binance Vision** spot trades for **BTCUSDT, LTCUSDT and LINKUSDT**, **1 January 2024 UTC** — **1,278,589 trades**.
+- Official **Binance Vision** spot trades for **BTCUSDT, LTCUSDT and LINKUSDT**, **1 January 2024 UTC** - **1,278,589 trades**.
 - All seven fields kept: trade id, price, quantity, quote quantity, timestamp, buyer-maker flag, best-match flag. Every decimal digit kept; no events invented.
 - Processed as **129 rolling files of 10,000 trades**. Source checksums are in `flow/sources.json`.
 - **Every trade restored exactly**; whole-day counts and SHA-256 hashes match.
@@ -75,7 +75,7 @@ Native C, reading all seven fields of every trade (median of three passes):
 
 | Live size, full day | Size | vs raw JSON |
 |---|---:|---:|
-| Raw JSON | 148.94 MB | — |
+| Raw JSON | 148.94 MB | - |
 | **Leroue Live payload** | **32.79 MB** | **78.0% smaller (4.5×)** |
 | **Leroue Live with frame boundaries** | **37.91 MB** | **74.5% smaller (3.9×)** |
 
